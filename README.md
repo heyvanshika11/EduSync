@@ -2,7 +2,7 @@
 
 A complete **real-time offline chat application** built entirely with **Java**, using **TCP Sockets** for networking, **multithreading** for concurrent client handling, and **Java Swing** for the graphical user interface.
 
-> **Final Year Project** — Demonstrates strong use of Core Java: OOP, Networking, Multithreading, File I/O, Swing GUI, and Data Structures.
+Demonstrates strong use of Core Java: OOP, Networking, Multithreading, File I/O, Swing GUI, and Data Structures.
 
 ---
 
@@ -95,38 +95,48 @@ java offline chatbot/
 
 ---
 
-## 🚀 How to Run
+## 🚀 How to Run (Locally)
 
 ### Prerequisites
 - **Java JDK 17+** installed and `java`/`javac` on PATH
 
-### Step 1: Build
-```bash
-build.bat
-```
-Or manually:
-```bash
-mkdir -p out/classes
-javac -d out/classes src/common/*.java
-javac -d out/classes -cp out/classes src/server/*.java
-javac -d out/classes -cp out/classes src/client/*.java
-```
+### 🚀 Quick Start (Windows)
+Simply double-click the **`run_app.bat`** file! 
 
-### Step 2: Start the Server
-```bash
-run_server.bat
-```
-The server will start listening on **port 5000**.
+This automated launcher will:
+1. Build the project automatically if it hasn't been compiled yet.
+2. Check if the server is running on port 5000, and start it if needed.
+3. Launch the Chat Client GUI.
 
-### Step 3: Start Client(s)
-Open one or more terminals and run:
-```bash
-run_client.bat
-```
-- Enter server host (`localhost` for same machine), port (`5000`), and a unique username.
-- The GUI will open with the General chat room.
+To open additional clients for testing, simply double-click `run_app.bat` again.
 
-### Step 4: Chat!
+### 🛠️ Manual Execution
+**1. Build:** Run `build.bat`
+**2. Server:** Run `run_server.bat`
+**3. Client:** Run `run_client.bat` (Use `localhost` and port `5000`)
+
+---
+
+## 🌍 How to Deploy (Multiplayer over Internet)
+
+To let other people connect to your chat app from different computers over the internet, you need to deploy the Server and distribute the Client.
+
+### 1. Deploying the Server (Backend)
+The server must be hosted on a machine that is always online with a public IP address (like an AWS EC2 instance, DigitalOcean Droplet, or local machine with Port Forwarding).
+- Upload the compiled `out/classes` folder to your server.
+- Run the server using: `java -cp out/classes server.ChatServer`
+- **Important:** Make sure to open **Port 5000** in your cloud provider's firewall settings so external computers can connect.
+
+### 2. Distributing the Client (Frontend GUI)
+You don't need to share the source code with your users. 
+- Package the client classes into a `.jar` file (Java Archive). 
+- You can also use a tool like **Launch4j** to convert the `.jar` into a standard Windows `.exe` file.
+- Users only need the JRE (Java Runtime Environment) installed to run the client.
+
+### 3. How Users Connect
+When users open your Client app, they should type the **Public IP Address** of your cloud server (e.g., `198.51.100.23`) instead of `localhost`, using port `5000`.
+
+### 💬 Chat Controls!
 - **Broadcast:** Type in the General tab and press Enter
 - **Private Message:** Double-click a user in the sidebar
 - **Chat Rooms:** Click a room or create a new one using the "+" input
@@ -182,7 +192,7 @@ Server → Client:
 
 ## 👤 Author
 
-**Vansh** — Final Year Project
+**Vanshika** 
 
 ---
 
